@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Public Transport Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<
+  <main class="page active" id="entryPage">
+    <section class="entry-shell">
+      <header class="entry-heading">
+        <div class="seal" aria-hidden="true">SPT</div>
+        <p class="eyebrow">Unified operations platform</p>
+        <h1>Smart Public Transport</h1>
+        <p>By the People, For the People</p>
+      </header>
+      <div class="role-grid">
+        <button class="role-card" data-transport="bus"><span class="role-icon">BUS</span><strong>Bus System</strong><small>Live bus operations, staff duty schedules, and passenger arrival information.</small></button>
+        <button class="role-card" data-transport="rail"><span class="role-icon">TRAIN</span><strong>Railway System</strong><small>Train operations, station safety, PNR services, and rail duty schedules.</small></button>
+      </div>
+    </section>
+  </main>
+
+  <main class="page" id="loginPage">
+    <section class="login-card">
+      <button class="back" type="button" data-back>Back</button>
+      <p class="eyebrow" id="loginRoleLabel">Account access</p>
+      <h2 id="loginTitle">Login</h2>
+      <div class="login-role-picker" aria-label="Choose login type">
+        <button type="button" class="login-role active" data-role="admin">Admin</button>
+        <button type="button" class="login-role" data-role="driver">Driver</button>
+        <button type="button" class="login-role" data-role="conductor">Conductor</button>
+        <button type="button" class="login-role" data-role="pilot">Pilot</button>
+        <button type="button" class="login-role" data-role="passenger">Passenger</button>
+      </div>
+      <form id="loginForm">
+        <button class="primary" type="submit">Login</button>
+      </form>
+      <p class="hint" id="loginHint"></p>
+      <p class="error" id="loginError" role="alert"></p>
+    </section>
+  </main>
+
+  <main class="page" id="appPage">
+    <header class="app-header">
+      <div class="app-header-inner"><button class="brand" type="button" data-back><span class="seal mini">SPT</span><span>Smart Public Transport<br /><small id="accountLabel">Operations</small></span></button><button class="logout" id="logoutButton" type="button">Logout</button></div>
+    </header>
+    <div class="app-shell" id="appContent"></div>
+  </main>
+
+  <template id="adminTemplate">
+    <div class="workspace">
+      <div class="page-title"><div><p class="eyebrow">Centralized fleet management</p><h1>Admin Command Center</h1><p>Real-time bus and railway operations, safety, security, and predictive response.</p></div><span class="live"><i></i> Live cloud feed</span></div>
+      <nav class="tabs"><button class="tab active" data-admin-tab="operations">Operations</button><button class="tab" data-admin-tab="rail-safety">Rail safety & security</button><button class="tab" data-admin-tab="analytics">AI analytics</button></nav>
+      <section id="adminPanel"></section>
+    </div>
+  </template>
+
+  <template id="staffTemplate">
+    <div class="workspace narrow">
+      <div class="page-title"><div><p class="eyebrow">Staff portal</p><h1 id="staffGreeting">Duty schedule</h1><p id="staffSubtext"></p></div><span class="live"><i></i> Connected</span></div>
+      <section class="staff-layout"><article class="panel"><div class="panel-head"><div><p class="eyebrow">Today</p><h2>Your duty schedule</h2></div></div><div id="dutyList" class="stack"></div></article><article class="panel leave-panel"><div class="panel-head"><div><p class="eyebrow">Workforce care</p><h2>Leave request</h2></div></div><form id="leaveForm" class="form-grid"><label>Date<input id="leaveDate" type="date" required /></label><label>Leave type<select id="leaveType"><option>Personal leave</option><option>Medical leave</option><option>Emergency leave</option></select></label><label class="full">Reason<textarea id="leaveReason" required placeholder="Provide a short reason"></textarea></label><button class="primary full" type="submit">Submit request</button></form><div id="leaveHistory" class="note-list"></div></article></section>
+    </div>
+  </template>
+
+  <template id="passengerTemplate">
+    <div class="mobile-frame">
+      <header class="mobile-header"><p>Smart Transport</p><h1>Hello, Passenger</h1><span>Live travel information</span></header>
+      <nav class="mobile-tabs"><button class="passenger-tab active" data-passenger-mode="bus">Bus</button><button class="passenger-tab" data-passenger-mode="rail">Train</button></nav>
+      <section id="passengerContent"></section>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
